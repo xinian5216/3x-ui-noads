@@ -478,5 +478,70 @@
     "rule": "generic-api-key",
     "file": "internal/web/service/inbound_client_stats_benchmark_test.go",
     "context_sha256": "1880e0c674e45804b081a7ad09ebb578e681a40e7f88cbb07de064852ccc4711"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/host-all-excluded.test.ts",
+    "context_sha256": "a0d2f276aa25b9e894ab22b6070fe46e063e7efae8710d312c6f6466d9c66ca6"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/mtproto/manager_test.go",
+    "context_sha256": "f1898ebf535006a42372fdb55a9aa957c93e2b033cb9ff0670cd2b8ec8c27b62"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/mtproto/manager_test.go",
+    "context_sha256": "c9bbfab339800fce88e604cab252efec81c3bd76dd38c9a6c472ad09fa90470d"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/mtproto/manager_test.go",
+    "context_sha256": "2697b744a283cdcdd43ed1755ad41873d81b693d772f4f65952826c55da7184e"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/sub/controller_test.go",
+    "context_sha256": "09a3c3ba2bbd04816559e8141a9d3bd6a4567210facd4ed55e05c835a73d975d"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/sub/controller_test.go",
+    "context_sha256": "facca4a310dafabace569f8e171e3d29c6aa0108a04b92e8758f49c9ccb51dd6"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/client_reset_core_readd_test.go",
+    "context_sha256": "cc9fcd87ab7d34869916360fd2bd8861fb98804d630dc46b73a82cd0333fe202"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/outbound_subscription_test.go",
+    "context_sha256": "0476927a270cc3a7277384075382693ca78befbe11ad34be28190a7bd3f96635"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/node_foreign_client_test.go",
+    "context_sha256": "b21e02e020445a9aec5dd3afdc6693dc7f0724401c13e1ee0d5d73cb6072b56c"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/node_foreign_client_test.go",
+    "context_sha256": "a2857d691145da5149f326b654c4d613b9db775fd4d289eb1d57414abd553ead"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/xray_config_clients_test.go",
+    "context_sha256": "39de3dadee523ff4e806ec3e4770551cdc9f650129e0a8cf8580cd5d179f26be"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/xray/api_shadowsocks_test.go",
+    "context_sha256": "35e516320a9a280d56ee6d540300a82d7f94110193069f326dc5570a9cb4c7d0"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/xray/api_shadowsocks_test.go",
+    "context_sha256": "77b1dec247fbbc8ccd7a95ffcf60d3b3ec80d835095e1175aff258c14327eb5b"
   }
 ]

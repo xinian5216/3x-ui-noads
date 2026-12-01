@@ -56,8 +56,9 @@ def prepare(source, control, tag, sha, repository):
             raise ValueError('Unresolved GitHub expression in official build recipe')
 
     patch = control / '.noads/noads.patch'
-    subprocess.run(['git', '-C', str(source), 'apply', '--check', str(patch)], check=True)
-    subprocess.run(['git', '-C', str(source), 'apply', str(patch)], check=True)
+    if patch.exists() and any(line.startswith('diff --git ') for line in patch.read_text(encoding='utf-8').splitlines()):
+        subprocess.run(['git', '-C', str(source), 'apply', '--check', str(patch)], check=True)
+        subprocess.run(['git', '-C', str(source), 'apply', str(patch)], check=True)
     strip_sponsors(source)
     for name in ('install.sh', 'update.sh', 'x-ui.sh', 'internal/web/service/panel/panel.go'):
         file = source / name

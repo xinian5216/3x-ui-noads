@@ -1,7 +1,19 @@
 import copy
 import unittest
 
-from strip_sponsors import replace, strip_json, strip_palette, strip_sidebar
+from strip_sponsors import (
+    replace,
+    strip_api_endpoints,
+    strip_index_controller,
+    strip_index_page,
+    strip_json,
+    strip_login_page,
+    strip_palette,
+    strip_panel_routes,
+    strip_query_keys,
+    strip_routes_contract_test,
+    strip_sidebar,
+)
 
 
 class SponsorTransformTests(unittest.TestCase):
@@ -97,6 +109,170 @@ const pages = [
             strip_palette("const newLayout = { path: '/sponsors' };\n")
         with self.assertRaises(ValueError):
             replace('one one', 'one')
+
+    def test_query_keys_tolerates_neighbor_drift(self):
+        text = """export const keys = {
+  sponsors: () => ['sponsors'] as const,
+  server: {
+    status: () => ['server', 'status'] as const,
+    networkInterfaces: () => ['server', 'networkInterfaces'] as const,
+  },
+};
+"""
+        cleaned = strip_query_keys(text)
+        self.assertNotIn('sponsors', cleaned)
+        self.assertIn("networkInterfaces: () => ['server', 'networkInterfaces'] as const,", cleaned)
+        with self.assertRaises(ValueError):
+            strip_query_keys("export const keys = { server: {} };\n")
+
+    def test_api_endpoints_removes_only_sponsor_entry_despite_braces_in_summary(self):
+        text = """      {
+        method: 'GET',
+        path: '/csrf-token',
+        response: '{\\n  "success": true\\n}',
+      },
+      {
+        method: 'GET',
+        path: '/sponsors',
+        summary:
+          'Logos are proxied at /sponsors/logo/{name}. Used by the login page.',
+        responseSchema: 'SponsorList',
+      },
+      {
+        method: 'POST',
+        path: '/getTwoFactorEnable',
+      },
+"""
+        cleaned = strip_api_endpoints(text)
+        self.assertNotIn("'/sponsors'", cleaned)
+        self.assertNotIn('SponsorList', cleaned)
+        self.assertIn("path: '/csrf-token'", cleaned)
+        self.assertIn("path: '/getTwoFactorEnable'", cleaned)
+        with self.assertRaises(ValueError):
+            strip_api_endpoints("      { method: 'GET', path: '/csrf-token' },\n")
+
+    def test_index_and_login_pages_tolerate_neighbor_import_and_slot_drift(self):
+        index_text = """import { LazyMount } from '@/components/utility';
+import SponsorSlot from '@/components/sponsor/SponsorSlot';
+import { setMessageInstance } from '@/utils/messageBus';
+                  <OverviewActionBar />
+
+                  <SponsorSlot slot="dashboard" />
+
+                  {health && <div />}
+"""
+        cleaned_index = strip_index_page(index_text)
+        self.assertNotIn('SponsorSlot', cleaned_index)
+        self.assertIn('<OverviewActionBar />\n\n                  {health && <div />}', cleaned_index)
+
+        login_text = """import { setMessageInstance } from '@/utils/messageBus';
+import SponsorSlot from '@/components/sponsor/SponsorSlot';
+import { pauseAnimationsUntilLeave, themeModeKey, useTheme } from '@/hooks/useTheme';
+                </FormProvider>
+                <SponsorSlot slot="login" variant="compact" className="login-sponsor" />
+              </div>
+"""
+        cleaned_login = strip_login_page(login_text)
+        self.assertNotIn('SponsorSlot', cleaned_login)
+        self.assertIn('themeModeKey', cleaned_login)
+        with self.assertRaises(ValueError):
+            strip_login_page("import { themeModeKey } from '@/hooks/useTheme';\n")
+
+    def test_panel_routes_removes_sponsors_and_retains_used_icon(self):
+        template = """import {{
+  ApiOutlined,
+  CrownOutlined,
+  DashboardOutlined,
+}} from '@ant-design/icons';
+const IndexPage = lazy(() => import('@/pages/index/IndexPage'));
+const SponsorsPage = lazy(() => import('@/pages/sponsors/SponsorsPage'));
+export const PANEL_ROUTES = [
+  {{ path: '/', titleKey: 'menu.dashboard', icon: {other_icon}, component: IndexPage }},
+  {{ path: '/sponsors', titleKey: 'menu.sponsors', icon: CrownOutlined, component: SponsorsPage }},
+];
+"""
+        cleaned = strip_panel_routes(template.format(other_icon='DashboardOutlined'))
+        self.assertNotIn('SponsorsPage', cleaned)
+        self.assertNotIn("'/sponsors'", cleaned)
+        self.assertNotIn('CrownOutlined', cleaned)
+
+        kept = strip_panel_routes(template.format(other_icon='CrownOutlined'))
+        self.assertNotIn('SponsorsPage', kept)
+        self.assertIn('CrownOutlined,', kept)
+
+    def test_index_controller_tolerates_middleware_drift_and_retains_used_deps(self):
+        template = """package controller
+import (
+\t"github.com/mhsanaei/3x-ui/v3/internal/logger"
+\t"github.com/mhsanaei/3x-ui/v3/internal/web/entity"
+\t"github.com/mhsanaei/3x-ui/v3/internal/web/middleware"
+)
+type IndexController struct {{
+\tsettingService service.SettingService
+\tpanelService   panel.PanelService
+}}
+func (a *IndexController) initRouter(g *gin.RouterGroup) {{
+\tg.GET("/", a.index)
+\tg.GET("/sponsors", a.sponsors)
+\tg.GET("/sponsors/logo/:name", a.sponsorLogo)
+
+\tg.POST("/login", middleware.MaxBodyBytes(16<<10), middleware.CSRFMiddleware(getRemoteIp), a.login)
+}}
+
+// sponsors is public so the login page can render its slot; failures stay silent.
+func (a *IndexController) sponsors(c *gin.Context) {{
+\tlist, err := a.panelService.GetSponsors()
+\tc.JSON(http.StatusOK, entity.Msg{{Success: false}})
+}}
+
+func (a *IndexController) sponsorLogo(c *gin.Context) {{
+\tdata, contentType, err := a.panelService.GetSponsorLogo(c.Param("name"))
+\tc.Data(http.StatusOK, contentType, data)
+}}
+
+func (a *IndexController) index(c *gin.Context) {{
+{extra_body}
+}}
+"""
+        cleaned = strip_index_controller(template.format(extra_body='\tserveDistPage(c, "login.html")'))
+        self.assertNotIn('/sponsors', cleaned)
+        self.assertNotIn('panelService', cleaned)
+        self.assertNotIn('internal/web/entity', cleaned)
+        self.assertIn('middleware.MaxBodyBytes(16<<10)', cleaned)
+
+        kept = strip_index_controller(template.format(extra_body='\t_ = a.panelService\n\t_ = entity.Msg{}'))
+        self.assertNotIn('/sponsors', kept)
+        self.assertIn('panelService   panel.PanelService', kept)
+        self.assertIn('internal/web/entity', kept)
+
+    def test_routes_contract_test_drops_only_sponsors_route(self):
+        text = """registry also documents (/login, /logout, /csrf-token, /sponsors,
+/getTwoFactorEnable, /ws).
+var contractExtraRoutes = map[string]bool{
+\t"GET /csrf-token":          true,
+\t"GET /sponsors":            true,
+\t"POST /getTwoFactorEnable": true,
+}
+"""
+        cleaned = strip_routes_contract_test(text)
+        self.assertNotIn('/sponsors', cleaned)
+        self.assertIn('(/login, /logout, /csrf-token,\n', cleaned)
+        self.assertIn('"GET /csrf-token"', cleaned)
+        self.assertIn('"POST /getTwoFactorEnable"', cleaned)
+
+    def test_sidebar_retains_heart_icon_if_reused_elsewhere(self):
+        sidebar = """  HeartOutlined,
+const DONATE_URL = 'https://donate.sanaei.dev/';
+function DonateButton({ ariaLabel }: { ariaLabel: string }) {
+  return <a href={DONATE_URL}><HeartOutlined /></a>;
+}
+
+function OtherButton() { return <HeartOutlined />; }
+               <DonateButton ariaLabel={t('menu.donate') || 'Donate'} />
+"""
+        cleaned = strip_sidebar(sidebar)
+        self.assertNotIn('DonateButton', cleaned)
+        self.assertIn('HeartOutlined,', cleaned)
 
 
 if __name__ == '__main__':

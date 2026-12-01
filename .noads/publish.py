@@ -58,6 +58,7 @@ Removed the Sponsors menu/page, overview/sidebar/login paid placements and remot
 upstream_commit={provenance['upstream_commit']}
 source_commit={sha}
 patch_sha256={provenance['patch_sha256']}
+source_transform_sha256={provenance['source_transform_sha256']}
 
 All advertising/credential checks, frontend/Go regression tests and all eight platform builds passed before publication. Every package has a SHA-256 sidecar; SHA256SUMS and provenance.json are included.
 
