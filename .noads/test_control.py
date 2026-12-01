@@ -28,5 +28,13 @@ class ReleaseSelectionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.select([release('v3.10.0')], [], value)
 
+    def test_latest_picks_highest_stable_and_validates_requested_tag(self):
+        upstream = [release('dev-latest', prerelease=True), release('v3.12.0'), release('v3.11.0'), release('v3.13.0', draft=True)]
+        self.assertEqual(module.latest(upstream)['tag_name'], 'v3.12.0')
+        self.assertEqual(module.latest(upstream, 'v3.11.0')['tag_name'], 'v3.11.0')
+        for value in ('dev-latest', 'v3.13.0', 'v3.9.0'):
+            with self.assertRaises(ValueError):
+                module.latest(upstream, value)
+
 if __name__ == '__main__':
     unittest.main()

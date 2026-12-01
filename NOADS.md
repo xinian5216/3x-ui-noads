@@ -18,7 +18,7 @@ Original project: https://github.com/MHSanaei/3x-ui
 
 ## Maintenance rules and documentation
 
-For v3.10.2 and later synchronizations, dedicated sponsor modules and sponsor translation/API schema entries are removed structurally, while shared application integrations retain guarded patch checks. The sponsor navigation command and donation buttons are also removed. Unknown shared-code layouts still stop publication. Protocol adTag settings and new upstream protocol/security options remain intact.
+For v3.12.0 and later synchronizations, dedicated sponsor modules, sponsor translation/API schema entries, and shared application sponsor/donate integrations are removed by guarded structural transforms in `.noads/strip_sponsors.py`, with `.noads/noads.patch` reserved for optional manual diff overrides. The sponsor navigation command and donation buttons are also removed. Unknown shared-code layouts still stop publication. Protocol adTag settings and new upstream protocol/security options remain intact.
 
 Every stable synchronization restores downstream `AGENTS.md`, `README.md`, `NOADS.md`, `.noads/` and `.github/workflows/` from the current downstream main branch. Their retained contents are compared byte for byte before publication. Upstream workflows and agent instructions cannot replace downstream maintenance rules.
 

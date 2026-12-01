@@ -3,28 +3,54 @@ name: PR verification (read-only)
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: 'Optional official stable tag to verify against (blank uses latest)'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: noads-pr-${{ github.event.pull_request.number }}
+  group: noads-pr-${{ github.event.pull_request.number || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
-  verify-v3-11:
+  verify-upstream:
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Verify maintenance rules and prepare pristine v3.11.0
+      - name: Resolve target official stable release
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.upstream_tag }}
+        run: python .noads/select-release.py --latest
+      - name: Verify maintenance rules and prepare pristine ${{ steps.resolve.outputs.tag }}
         env:
           CONTROL: ${{ github.workspace }}
-          TAG: v3.11.0
+          TAG: ${{ steps.resolve.outputs.tag }}
           PREPARED_OUTPUT: ${{ runner.temp }}/noads-pr-prepared
         run: bash .noads/linux-verify.sh
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: ${{ runner.temp }}/noads-pr-prepared/go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: ${{ runner.temp }}/noads-pr-prepared/.nvmrc
+      - name: Refresh generated schemas and API documentation
+        working-directory: ${{ runner.temp }}/noads-pr-prepared/frontend
+        run: |
+          set -euo pipefail
+          npm run gen
+          gofmt -w ../internal/web/controller/index.go \
+            ../internal/web/controller/noads_routes_test.go \
+            ../internal/web/routes_contract_test.go
       - name: Scan prepared source with Gitleaks and strict no-ads gate
         env:
           PREPARED: ${{ runner.temp }}/noads-pr-prepared
@@ -37,21 +63,11 @@ jobs:
           python "$GITHUB_WORKSPACE/.noads/check.py" \
             --root "$PREPARED" --control "$GITHUB_WORKSPACE" \
             --report "$RUNNER_TEMP/noads-pr-secrets.json"
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
-        with:
-          go-version-file: ${{ runner.temp }}/noads-pr-prepared/go.mod
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version-file: ${{ runner.temp }}/noads-pr-prepared/.nvmrc
-      - name: Generate v3.11.0 schemas, run frontend tests, build
+      - name: Run frontend typecheck, tests and build
         working-directory: ${{ runner.temp }}/noads-pr-prepared/frontend
         run: |
           set -euo pipefail
           npm ci
-          npm run gen
-          gofmt -w ../internal/web/controller/index.go \
-            ../internal/web/controller/noads_routes_test.go \
-            ../internal/web/routes_contract_test.go
           npx playwright install --with-deps chromium
           npm run typecheck
           npm test
@@ -60,7 +76,7 @@ jobs:
         env:
           PREPARED: ${{ runner.temp }}/noads-pr-prepared
         run: python "$GITHUB_WORKSPACE/.noads/check.py" --root "$PREPARED" --control "$GITHUB_WORKSPACE" --built
-      - name: Go regression tests on prepared v3.11.0 source
+      - name: Go regression tests on prepared ${{ steps.resolve.outputs.tag }} source
         working-directory: ${{ runner.temp }}/noads-pr-prepared
         run: |
           set -euo pipefail
