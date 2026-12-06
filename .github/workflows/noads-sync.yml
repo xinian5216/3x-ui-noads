@@ -60,7 +60,7 @@ jobs:
         with:
           go-version-file: ${{ runner.temp }}/noads-source/go.mod
           cache-dependency-path: ${{ runner.temp }}/noads-source/go.sum
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: steps.select.outputs.changed == 'true'
         with:
           node-version-file: ${{ runner.temp }}/noads-source/.nvmrc
@@ -118,7 +118,7 @@ jobs:
           go-version-file: go.mod
       - name: Test release selection and downstream maintenance rules
         run: python -m unittest discover -s .noads -p 'test_*.py'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
