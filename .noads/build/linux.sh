@@ -50,7 +50,7 @@ mkdir x-ui/bin
 cd x-ui/bin
 
 # Download dependencies
-Xray_URL="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/"
+Xray_URL="https://github.com/XTLS/Xray-core/releases/download/v26.12.22/"
 if [ "${NOADS_PLATFORM}" == "amd64" ]; then
   fetch ${Xray_URL}Xray-linux-64.zip
   unzip Xray-linux-64.zip
@@ -83,10 +83,6 @@ fi
 rm -f geoip.dat geosite.dat
 fetch https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat
 fetch https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat
-fetch -O geoip_IR.dat https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geoip.dat
-fetch -O geosite_IR.dat https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geosite.dat
-fetch -O geoip_RU.dat https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat
-fetch -O geosite_RU.dat https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geosite.dat
 mv xray xray-linux-${NOADS_PLATFORM}
 # mtg-multi (MTProto sidecar) ships prebuilt release binaries whose
 # platform labels match our matrix, so download and unpack the matching

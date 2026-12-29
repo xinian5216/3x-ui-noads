@@ -1,9 +1,9 @@
 {
   "upstream_repository": "MHSanaei/3x-ui",
-  "upstream_tag": "v3.12.0",
-  "upstream_commit": "0ed4e0355cf1fe94a396d60cb637745a2ded28ec",
+  "upstream_tag": "v3.13.0",
+  "upstream_commit": "522ad1e4b1da642e3acb3c22af0e920b585ca5ce",
   "downstream_repository": "xinian5216/3x-ui-noads",
   "patch_sha256": "3c4f5d3f9a1479d4b4e8f37e7a3a36a2f1565a8bfef58fd848f83c820cf5c931",
-  "source_transform_sha256": "45e97e64491af281a067346ab566ac720a287f8d647a95d0a6d9f2c99b71f86e",
+  "source_transform_sha256": "7bad2976a27e4b02ea9b40dc4cf1a404c5de75ea19704428adba18f1811d0b5d",
   "variant": "noads"
 }

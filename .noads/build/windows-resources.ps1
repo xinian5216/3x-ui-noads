@@ -6,17 +6,13 @@ mkdir x-ui\bin
 cd x-ui\bin
 
 # Download Xray for Windows
-$Xray_URL = "https://github.com/XTLS/Xray-core/releases/download/v26.11.9/"
+$Xray_URL = "https://github.com/XTLS/Xray-core/releases/download/v26.12.22/"
 Invoke-WebRequest @retry -Uri "${Xray_URL}Xray-windows-64.zip" -OutFile "Xray-windows-64.zip"
 Expand-Archive -Path "Xray-windows-64.zip" -DestinationPath .
 Remove-Item "Xray-windows-64.zip"
 Remove-Item geoip.dat, geosite.dat -ErrorAction SilentlyContinue
 Invoke-WebRequest @retry -Uri "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geoip.dat" -OutFile "geoip.dat"
 Invoke-WebRequest @retry -Uri "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/latest/download/geosite.dat" -OutFile "geosite.dat"
-Invoke-WebRequest @retry -Uri "https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geoip.dat" -OutFile "geoip_IR.dat"
-Invoke-WebRequest @retry -Uri "https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geosite.dat" -OutFile "geosite_IR.dat"
-Invoke-WebRequest @retry -Uri "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geoip.dat" -OutFile "geoip_RU.dat"
-Invoke-WebRequest @retry -Uri "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/latest/download/geosite.dat" -OutFile "geosite_RU.dat"
 Rename-Item xray.exe xray-windows-amd64.exe
 
 # mtg-multi (MTProto sidecar) publishes a prebuilt Windows binary, so
