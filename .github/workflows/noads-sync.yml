@@ -2,7 +2,7 @@ name: Sync and publish stable no-ads releases
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
     inputs:
       upstream_tag:

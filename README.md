@@ -18,7 +18,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/xinian5216/3x-ui-noads/main/
 
 ## 自动维护
 
-每小时第 17 分钟检查上游正式 Release，从 v3.10.0 起按版本顺序补齐尚未发布的版本；也支持手动运行。补丁、广告检查、密钥检查、前端和 Go 测试及全部 7 个 Linux 架构与 Windows amd64 构建全部通过后，才公开完整 Release。
+每周一 03:17 UTC（北京时间 11:17）检查上游正式 Release，从 v3.10.0 起按版本顺序补齐尚未发布的版本；也支持手动运行。补丁、广告检查、密钥检查、前端和 Go 测试及全部 7 个 Linux 架构与 Windows amd64 构建全部通过后，才公开完整 Release。
 
 同步源码先进入临时构建分支；所有检查、构建和附件上传通过后，才更新 main 并公开 Release。上游改动导致补丁不适用、出现新的凭据候选或构建失败时，流程停止，main 的安装/更新脚本和上一版 Release 均保留；可通过 Actions 查看失败原因。需要修补规则后重新运行，不能保证未来广告形式变化时完全无需维护。
 
