@@ -543,5 +543,140 @@
     "rule": "generic-api-key",
     "file": "internal/xray/api_shadowsocks_test.go",
     "context_sha256": "77b1dec247fbbc8ccd7a95ffcf60d3b3ec80d835095e1175aff258c14327eb5b"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/util/link/testdata/import/ss-sip022-encoded-colon.json",
+    "context_sha256": "d9ca74a4e1f0041544139c9f17339b851a66536f6c4e620b35caf57711472b10"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/util/link/testdata/import/ss-sip022-literal-colon.json",
+    "context_sha256": "d9ca74a4e1f0041544139c9f17339b851a66536f6c4e620b35caf57711472b10"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/inbound_client_allowed_ips_test.go",
+    "context_sha256": "1be8ca93f5f349192eb93fb764ddcaf95d557f79acb45fa8fd41dd32c4ec8a04"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/util/link/testdata/import/awg-plain-conf.json",
+    "context_sha256": "530fe18a371f259fd8a2bfcc3c62f327b10d1227b884c03c27e2334a5515f32f"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/wireguard-basic.json",
+    "context_sha256": "2a786c174edb0dc1c8344747da0072b98b68d6c3a4e0d40501ca3ebb4f5da003"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/wireguard-basic.json",
+    "context_sha256": "888d73a4c7f8f8a1c938c1589bc60512a5b2a623efca2e80944d533d509234f9"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/host-link.test.ts",
+    "context_sha256": "a0d2f276aa25b9e894ab22b6070fe46e063e7efae8710d312c6f6466d9c66ca6"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/shadowsocks-2022-tcp.json",
+    "context_sha256": "811df4a47b68e06d814eea6be161fd08709647753788205520d08dd3bf055853"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/shadowsocks-2022-tcp.json",
+    "context_sha256": "953e1fa12c7915ff0ab7a73cddbde869cd2229af298e19c9ab2df277ec6a1a36"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/tgbot/client_links_device_limit_test.go",
+    "context_sha256": "2cd83844c3d729b22d0697d00b9b04a941ded0397d7faa7d93f8b218ad328c87"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "bf845cd3cec168314bd44a22f81aef716aa414401fc7295fb660143b59f734aa"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "03d490709f695b328bdcca00b217e24af1978ec89fe87f3ea13cbe83d1868332"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "888d73a4c7f8f8a1c938c1589bc60512a5b2a623efca2e80944d533d509234f9"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "171eea1d6aef783343c0b88c96e28c72e94f85ebbd5fec4260e6e3efefc87837"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "0eefcdb3a23900f91a48556d832049f0c29e04b6121d1967a51da27bc160cd7f"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "e4a82a1b7b71b4a83f5b1e606283b6cb138280798d26723d2a9a7c4825dd8e13"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/golden/fixtures/share-link/amneziawg-31-full.json",
+    "context_sha256": "f7dc1c0715f424331d8d3e54f454e06ad4926b732d65af8f45559957cf640fa4"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/sub/links_bench_test.go",
+    "context_sha256": "0d68067b282973275145a6c5b01cd7e26db4096963baf387799e5a3d61a8bfe1"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/sub/links_bench_test.go",
+    "context_sha256": "cb851310126c48c6b33c3101e1b76ce9e9c8d48fc537860046efb60a5546c7b7"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/sub/share_link_regressions_test.go",
+    "context_sha256": "fd01bf395294c0d0b106419bc8c676e2330e0d3a218251cbcf817a6643d35b1f"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/inbound-link.test.ts",
+    "context_sha256": "27360d6b50272025adc97b746dd769917a342290ac6409c2168459b122fe3843"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/audit-hardening.test.ts",
+    "context_sha256": "c926fc13fcf7a4e4ae17c3c1c6cfd0509d9eeb0fb9f2b74cae0efe8157216121"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/audit-hardening.test.ts",
+    "context_sha256": "41846914a7bb9be960359f414a6266dbca3f7712ab72d32b85196b64c618faee"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "frontend/src/test/audit-hardening.test.ts",
+    "context_sha256": "46e1c33a1a54d9ea098cc1eab3a1fae6372eddb593774539a168a345de635958"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/inbound_shadowsocks_reality_test.go",
+    "context_sha256": "fed315ece25283780c8707627939f1b12f226ccad489b27f29b77926028b36a1"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/inbound_shadowsocks_reality_test.go",
+    "context_sha256": "3c93ea3a63e12580b26a535f266ee2659dfe454d780c5126e120801ea7055bcc"
+  },
+  {
+    "rule": "generic-api-key",
+    "file": "internal/web/service/inbound_shadowsocks_reality_test.go",
+    "context_sha256": "1f633e52b63b76d0a4dee4ba0cb5c943f50fbac26b4a338e0a2ce69c10d67796"
   }
 ]
