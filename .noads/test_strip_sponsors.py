@@ -8,6 +8,8 @@ from strip_sponsors import (
     strip_index_page,
     strip_json,
     strip_login_page,
+    strip_openapi_runtime_contracts,
+    strip_overview_global_range_test,
     strip_palette,
     strip_panel_routes,
     strip_query_keys,
@@ -259,6 +261,51 @@ var contractExtraRoutes = map[string]bool{
         self.assertIn('(/login, /logout, /csrf-token,\n', cleaned)
         self.assertIn('"GET /csrf-token"', cleaned)
         self.assertIn('"POST /getTwoFactorEnable"', cleaned)
+
+    def test_openapi_runtime_contracts_drops_only_sponsors_security_check(self):
+        text = """  it('marks only credential-free routes as public', () => {
+    expect(operation('/csrf-token', 'get').security).toEqual([]);
+    expect(operation('/sponsors', 'get').security).toEqual([]);
+    // CSRFMiddleware needs the session cookie, so these keep the global requirement.
+    expect(operation('/login', 'post').security).toBeUndefined();
+    expect(operation('/getTwoFactorEnable', 'post').security).toBeUndefined();
+    expect(operation('/logout', 'post').security).toBeUndefined();
+  });
+"""
+        cleaned = strip_openapi_runtime_contracts(text)
+        self.assertNotIn('/sponsors', cleaned)
+        self.assertIn("operation('/csrf-token', 'get')", cleaned)
+        self.assertIn("operation('/login', 'post')", cleaned)
+        self.assertIn("operation('/getTwoFactorEnable', 'post')", cleaned)
+        self.assertIn("operation('/logout', 'post')", cleaned)
+
+        without_sponsors = """  it('includes HEAD operations', () => {
+    expect(operation('/{subPath}{subid}', 'head')).toBeDefined();
+  });
+"""
+        self.assertEqual(strip_openapi_runtime_contracts(without_sponsors), without_sponsors)
+
+        with self.assertRaises(ValueError):
+            strip_openapi_runtime_contracts("    expect(operation('/sponsors', 'get').security).toBeDefined();\n")
+
+    def test_overview_global_range_test_drops_only_sponsor_slot_mock(self):
+        text = """vi.mock('@/layouts/AppSidebar', () => ({ default: () => null }));
+vi.mock('@/components/sponsor/SponsorSlot', () => ({ default: () => null }));
+vi.mock('@/components/viz', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@/components/viz')>();
+  return original;
+});
+"""
+        cleaned = strip_overview_global_range_test(text)
+        self.assertNotIn('SponsorSlot', cleaned)
+        self.assertIn("vi.mock('@/layouts/AppSidebar', () => ({ default: () => null }));", cleaned)
+        self.assertIn("vi.mock('@/components/viz',", cleaned)
+
+        without_mock = "vi.mock('@/layouts/AppSidebar', () => ({ default: () => null }));\n"
+        self.assertEqual(strip_overview_global_range_test(without_mock), without_mock)
+
+        with self.assertRaises(ValueError):
+            strip_overview_global_range_test("import SponsorSlot from '@/components/sponsor/SponsorSlot';\n")
 
     def test_sidebar_retains_heart_icon_if_reused_elsewhere(self):
         sidebar = """  HeartOutlined,

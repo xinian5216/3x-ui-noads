@@ -85,6 +85,22 @@ def strip_routes_contract_test(text):
     text = replace(text, r'^\t+"GET /sponsors":\s*true,\n')
     return replace(text, r' /sponsors,', (0, 1))
 
+def strip_openapi_runtime_contracts(text):
+    allowed = (1,) if '/sponsors' in text else (0,)
+    return replace(
+        text,
+        r"^[ \t]*expect\(operation\(['\"]/sponsors['\"],\s*['\"]get['\"]\)\.security\)\.toEqual\(\[\]\);\n",
+        allowed,
+    )
+
+def strip_overview_global_range_test(text):
+    allowed = (1,) if 'SponsorSlot' in text else (0,)
+    return replace(
+        text,
+        r"^[ \t]*vi\.mock\(['\"]@/components/sponsor/SponsorSlot['\"],\s*\(\)\s*=>\s*\(\{\s*default:\s*\(\)\s*=>\s*null\s*\}\)\);\n",
+        allowed,
+    )
+
 def strip_json(data, kind):
     if kind == 'translation':
         for key in ('sponsors', 'donate'):
@@ -114,6 +130,13 @@ def strip_sponsors(root):
     ):
         file = root / name
         edits.append((file, transform(file.read_text(encoding='utf-8'))))
+    for name, transform in (
+        ('frontend/src/test/openapi-runtime-contracts.test.ts', strip_openapi_runtime_contracts),
+        ('frontend/src/test/overview-global-range.test.tsx', strip_overview_global_range_test),
+    ):
+        file = root / name
+        if file.exists():
+            edits.append((file, transform(file.read_text(encoding='utf-8'))))
     for file in (root / 'internal/web/translation').glob('*.json'):
         data = strip_json(json.loads(file.read_text(encoding='utf-8')), 'translation')
         edits.append((file, json.dumps(data, indent=2, ensure_ascii=False) + '\n'))

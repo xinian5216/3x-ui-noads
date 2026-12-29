@@ -13,12 +13,12 @@
 #   CONTROL=/path/to/pr-branch-checkout ./linux-verify.sh
 # Environment:
 #   CONTROL   checkout of the PR branch of xinian5216/3x-ui-noads (required)
-#   TAG       upstream stable tag to verify (default v3.12.0)
+#   TAG       upstream stable tag to verify (default v3.13.0)
 #   UPSTREAM  upstream git remote (default https://github.com/MHSanaei/3x-ui.git)
 set -euo pipefail
 
 CONTROL="${CONTROL:?set CONTROL to the PR-branch checkout}"
-TAG="${TAG:-v3.12.0}"
+TAG="${TAG:-v3.13.0}"
 UPSTREAM="${UPSTREAM:-https://github.com/MHSanaei/3x-ui.git}"
 REPOSITORY="xinian5216/3x-ui-noads"
 WORK="$(mktemp -d)"
@@ -82,6 +82,11 @@ if tuple(map(int, tag.removeprefix('v').split('.'))) >= (3, 12, 0):
     assert 'networkInterfaces' in query_keys
     assert 'themeModeKey' in login_page
     assert 'MaxBodyBytes' in index_go
+if tuple(map(int, tag.removeprefix('v').split('.'))) >= (3, 13, 0):
+    contracts = (work / 'frontend/src/test/openapi-runtime-contracts.test.ts').read_text(encoding='utf-8')
+    assert '/sponsors' not in contracts and '/csrf-token' in contracts
+    overview_range = (work / 'frontend/src/test/overview-global-range.test.tsx').read_text(encoding='utf-8')
+    assert 'SponsorSlot' not in overview_range and 'AppSidebar' in overview_range
 panel = (work / 'frontend/src/routes/panelRoutes.tsx').read_text(encoding='utf-8')
 assert 'SponsorsPage' not in panel and "'/sponsors'" not in panel and 'CrownOutlined' not in panel
 palette = (work / 'frontend/src/components/command-palette/CommandPalette.tsx').read_text(encoding='utf-8')
